@@ -1,0 +1,94 @@
+import { X } from 'lucide-react';
+import { useEffect } from 'react';
+
+interface LegalModalProps {
+  doc: 'privacy' | 'terms' | null;
+  onClose: () => void;
+}
+
+export function LegalModal({ doc, onClose }: LegalModalProps) {
+  useEffect(() => {
+    if (!doc) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [doc, onClose]);
+
+  if (!doc) return null;
+
+  const isPrivacy = doc === 'privacy';
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-light-primary/60 p-gutter-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="legal-modal-title"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <h2
+            id="legal-modal-title"
+            className="font-headline text-title-lg text-light-on-surface"
+          >
+            {isPrivacy ? 'Privacy Policy' : 'Terms of Service'}
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close dialog"
+            className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-lime-container transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+          {isPrivacy ? (
+            <>
+              <p>
+                TZS Pixels uses the contact details you submit in our growth
+                review form solely to review your brand and reply to your
+                request.
+              </p>
+              <p>
+                We never sell, rent, or share your contact information or store
+                data with third parties. To request deletion of your details,
+                email partners@tzspixels.com.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                All growth reviews are provided with no obligation or lock-in.
+                Paid engagements begin only after you approve a written scope
+                and quote.
+              </p>
+              <p>
+                All custom code, ad accounts, analytics setups, 3D files, and
+                video footage produced during a paid sprint belong fully to your
+                brand upon handover.
+              </p>
+            </>
+          )}
+        </div>
+
+        <div className="pt-gutter-xs flex justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-lg py-2.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary transition-colors cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
