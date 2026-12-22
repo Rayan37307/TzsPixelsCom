@@ -42,12 +42,12 @@ function AppShell() {
   );
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+    <div id="top" className="min-h-screen flex flex-col bg-mdb-canvas text-mdb-ink">
       <ScrollProgressBar />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-light-lime-container focus:text-light-on-lime-container focus:px-4 focus:py-2 focus:font-label focus:text-label-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-mdb-green focus:text-mdb-on-primary focus:px-5 focus:py-2.5 focus:text-[14px] focus:font-semibold"
       >
         Skip to content
       </a>

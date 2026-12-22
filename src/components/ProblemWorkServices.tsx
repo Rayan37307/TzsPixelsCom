@@ -24,8 +24,17 @@ interface ProblemWorkServicesProps {
   onBookReview: (serviceOption?: string) => void;
 }
 
+const WORK_TAG_STYLES: Record<string, string> = {
+  skinlookbd: 'bg-mdb-accent-pink text-mdb-ink',
+  boibarta: 'bg-mdb-accent-blue text-white',
+  perfumeheaven: 'bg-mdb-accent-purple text-white',
+  glamelabd: 'bg-mdb-green-dark text-white',
+  foreignhaat: 'bg-mdb-accent-orange text-mdb-ink',
+  ourcosmeticsbd: 'bg-mdb-teal text-white',
+};
+
 function ServiceIcon({ icon }: { icon: ServiceItem['icon'] }) {
-  const className = 'w-5 h-5 text-light-on-surface-variant shrink-0';
+  const className = 'w-5 h-5 text-mdb-green-dark shrink-0';
   switch (icon) {
     case 'store':
       return <Store className={className} aria-hidden="true" />;
@@ -47,41 +56,41 @@ export function ProblemWorkServices({
 
   return (
     <>
-      {/* 01 The problem: editorial hairline ledger for distinct section rhythm */}
+      {/* 01 The problem */}
       <section
         id="problem"
-        className="border-t border-light-outline-variant bg-light-surface-container-low"
+        className="border-b border-mdb-hairline bg-mdb-surface"
       >
-        <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-label-sm text-light-lime">
-                01 / The problem
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 flex flex-col gap-10 lg:gap-12">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
+            <div className="lg:col-span-7 flex flex-col gap-3">
+              <span className="text-[11px] font-semibold tracking-[0.09em] uppercase text-mdb-green-dark">
+                01. The problem
               </span>
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              <h2 className="font-headline text-[30px] leading-[1.2] tracking-[-0.02em] lg:text-[42px] lg:leading-[1.16] font-medium text-mdb-ink text-balance">
                 Most brands don’t have a traffic problem. They have a leakage
                 problem.
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <p className="text-[16px] leading-[1.55] text-mdb-slate text-pretty">
                 Traffic is only expensive when it leaks. We find where the money
                 escapes, then fix it in order of impact.
               </p>
             </div>
           </Reveal>
 
-          <StaggerGrid className="border-t border-light-outline-variant divide-y divide-light-outline-variant">
+          <StaggerGrid className="border-t border-mdb-hairline divide-y divide-mdb-hairline">
             {LEAK_CARDS.map((card) => (
               <StaggerItem key={card.index}>
                 <article className="py-6 lg:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center">
-                  <span className="md:col-span-1 font-mono text-label-sm text-light-lime">
+                  <span className="md:col-span-1 font-mono text-[13px] font-medium text-mdb-green-dark tabular-nums">
                     {card.index}
                   </span>
-                  <h3 className="md:col-span-3 font-headline text-title-lg text-light-on-surface">
+                  <h3 className="md:col-span-3 font-headline text-[20px] leading-[1.3] font-medium text-mdb-ink">
                     {card.title}
                   </h3>
-                  <p className="md:col-span-5 font-body text-body-md text-light-on-surface-variant text-pretty">
+                  <p className="md:col-span-5 text-[15px] leading-[1.55] text-mdb-slate text-pretty">
                     {card.description}
                   </p>
                   <div className="md:col-span-3 md:flex md:justify-end">
@@ -91,13 +100,13 @@ export function ProblemWorkServices({
                         onSelectService(card.suggestedService);
                         if (card.targetHref.startsWith('#')) {
                           e.preventDefault();
-                          scrollTo(card.targetHref, { offset: -72 });
+                          scrollTo(card.targetHref, { offset: -64 });
                         }
                       }}
-                      className="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-light-on-surface hover:text-light-lime transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 min-h-[44px] text-[14px] font-semibold text-mdb-green-dark hover:text-mdb-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mdb-green-dark rounded-sm whitespace-nowrap"
                     >
                       <span>{card.actionLabel}</span>
-                      <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </a>
                   </div>
                 </article>
@@ -107,20 +116,20 @@ export function ProblemWorkServices({
         </div>
       </section>
 
-      {/* 02 Selected work */}
-      <section id="work" className="border-t border-light-outline-variant">
-        <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-label-sm text-light-lime">
-                02 / Selected work
+      {/* 02 Selected work (catalog card grid with colored category tags) */}
+      <section id="work" className="border-b border-mdb-hairline bg-mdb-canvas">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 flex flex-col gap-10 lg:gap-12">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
+            <div className="lg:col-span-7 flex flex-col gap-3">
+              <span className="text-[11px] font-semibold tracking-[0.09em] uppercase text-mdb-green-dark">
+                02. Selected work
               </span>
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              <h2 className="font-headline text-[30px] leading-[1.2] tracking-[-0.02em] lg:text-[42px] lg:leading-[1.16] font-medium text-mdb-ink text-balance">
                 Real stores, built to sell.
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <p className="text-[16px] leading-[1.55] text-mdb-slate text-pretty">
                 No invented results. Here is what we built and the problem it
                 solves. The live stores are one click away.
               </p>
@@ -129,10 +138,13 @@ export function ProblemWorkServices({
 
           <StaggerGrid
             stagger={0.06}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"
           >
             {WORK_ITEMS.map((item) => {
               const isHighlighted = activeBrandSlug === item.slug;
+              const tagClass =
+                WORK_TAG_STYLES[item.slug] ?? 'bg-mdb-teal text-white';
+
               return (
                 <StaggerItem key={item.slug} className="h-full">
                   <motion.a
@@ -141,14 +153,14 @@ export function ProblemWorkServices({
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ y: -3 }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                    className={`group h-full flex flex-col rounded-md border overflow-hidden transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className={`group h-full flex flex-col rounded-[12px] border overflow-hidden transition-all duration-150 hover:shadow-[var(--shadow-mdb-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mdb-green-dark ${
                       isHighlighted
-                        ? 'bg-light-lime-container/25 border-light-primary'
-                        : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary'
+                        ? 'bg-mdb-surface-feature border-2 border-mdb-green'
+                        : 'bg-mdb-canvas border-mdb-hairline hover:border-mdb-hairline-strong'
                     }`}
                   >
-                    <div className="w-full overflow-hidden border-b border-light-outline-variant bg-light-surface-container">
+                    <div className="w-full overflow-hidden border-b border-mdb-hairline bg-mdb-surface-soft">
                       <img
                         src={item.thumbnailSrc}
                         alt={`${item.name} homepage preview`}
@@ -158,24 +170,28 @@ export function ProblemWorkServices({
                         className="w-full h-auto block transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                       />
                     </div>
-                    <div className="flex-1 flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md p-gutter-md lg:p-gutter-lg">
-                      <header className="flex items-start justify-between gap-gutter-sm lg:gap-gutter-md">
-                        <div className="flex flex-col gap-gutter-xs min-w-0">
-                          <span className="font-mono text-label-sm text-light-on-surface-variant truncate">
-                            {item.index} · {item.domain}
+                    <div className="flex-1 flex flex-col justify-between gap-4 p-6">
+                      <div className="flex flex-col gap-3">
+                        <div className="flex items-start justify-between gap-3">
+                          <span
+                            className={`inline-flex items-center rounded-[4px] px-2 py-0.5 text-[11px] font-semibold tracking-[0.04em] uppercase ${tagClass}`}
+                          >
+                            {item.category}
                           </span>
-                          <h3 className="font-headline text-title-lg text-light-on-surface">
+                          <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mdb-surface-soft text-mdb-ink group-hover:bg-mdb-green group-hover:text-mdb-on-primary transition-colors duration-150 shrink-0">
+                            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                          </span>
+                        </div>
+                        <div className="flex flex-col gap-1">
+                          <h3 className="font-headline text-[20px] leading-[1.3] font-medium text-mdb-ink">
                             {item.name}
                           </h3>
-                          <p className="font-body text-body-sm text-light-lime">
-                            {item.category}
-                          </p>
+                          <span className="font-mono text-[12px] text-mdb-steel">
+                            {item.domain}
+                          </span>
                         </div>
-                        <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface group-hover:bg-light-lime-container group-hover:text-light-on-lime-container transition-colors duration-state-change shrink-0">
-                          <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                        </span>
-                      </header>
-                      <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      </div>
+                      <p className="text-[14px] leading-[1.55] text-mdb-slate text-pretty">
                         {item.description}
                       </p>
                     </div>
@@ -185,8 +201,8 @@ export function ProblemWorkServices({
             })}
           </StaggerGrid>
 
-          <Reveal className="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
-            <span className="font-headline text-title-lg text-light-on-surface">
+          <Reveal className="pt-6 border-t border-mdb-hairline flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <span className="font-headline text-[20px] font-medium text-mdb-ink">
               Your brand could be next.
             </span>
             <motion.a
@@ -197,7 +213,7 @@ export function ProblemWorkServices({
                 e.preventDefault();
                 onBookReview();
               }}
-              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] rounded-md bg-light-lime-container text-light-on-lime-container px-gutter-lg py-2.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] rounded-full bg-mdb-green text-mdb-on-primary px-6 py-2.5 text-[14px] font-semibold hover:bg-mdb-primary-deep active:bg-mdb-primary-pressed transition-colors duration-150 whitespace-nowrap"
             >
               Book a growth review
             </motion.a>
@@ -208,49 +224,51 @@ export function ProblemWorkServices({
       {/* 03 Services */}
       <section
         id="services"
-        className="border-t border-light-outline-variant bg-light-surface-container-low"
+        className="border-b border-mdb-hairline bg-mdb-surface"
       >
-        <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-sm">
-              <span className="font-mono text-label-sm text-light-lime">
-                03 / Services
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-24 flex flex-col gap-10 lg:gap-12">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
+            <div className="lg:col-span-7 flex flex-col gap-3">
+              <span className="text-[11px] font-semibold tracking-[0.09em] uppercase text-mdb-green-dark">
+                03. Services
               </span>
-              <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
+              <h2 className="font-headline text-[30px] leading-[1.2] tracking-[-0.02em] lg:text-[42px] lg:leading-[1.16] font-medium text-mdb-ink text-balance">
                 Four systems. One team.
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <p className="text-[16px] leading-[1.55] text-mdb-slate text-pretty">
                 Each is a system with a measurable job. Use one, or use all four
                 together. They are built to connect.
               </p>
             </div>
           </Reveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
             {SERVICES.map((service) => (
               <StaggerItem key={service.index} className="h-full">
-                <article className="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+                <article className="h-full rounded-[12px] bg-mdb-canvas border border-mdb-hairline p-6 lg:p-8 flex flex-col gap-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-label-sm text-light-lime">
+                    <span className="font-mono text-[12px] font-semibold text-mdb-green-dark tabular-nums">
                       {service.index}
                     </span>
-                    <ServiceIcon icon={service.icon} />
+                    <span className="w-10 h-10 rounded-[8px] bg-mdb-surface-feature border border-mdb-green-soft flex items-center justify-center">
+                      <ServiceIcon icon={service.icon} />
+                    </span>
                   </div>
-                  <div>
-                    <h3 className="font-headline text-title-lg lg:text-headline-md text-light-on-surface mb-gutter-xs">
+                  <div className="flex flex-col gap-1.5">
+                    <h3 className="font-headline text-[22px] lg:text-[24px] leading-[1.3] font-medium text-mdb-ink">
                       {service.title}
                     </h3>
-                    <p className="font-body text-body-md text-light-on-surface-variant text-balance">
+                    <p className="text-[15px] leading-[1.55] text-mdb-slate text-balance">
                       {service.subtitle}
                     </p>
                   </div>
-                  <ul className="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface">
+                  <ul className="pt-4 border-t border-mdb-hairline-soft flex flex-col gap-2.5 text-[15px] text-mdb-ink">
                     {service.points.map((point) => (
-                      <li key={point} className="flex items-center gap-gutter-sm">
-                        <span
-                          className="w-1.5 h-1.5 rounded-full bg-light-lime shrink-0"
+                      <li key={point} className="flex items-center gap-2.5">
+                        <CheckCircle2
+                          className="w-4 h-4 text-mdb-green-dark shrink-0"
                           aria-hidden="true"
                         />
                         <span>{point}</span>
@@ -264,27 +282,27 @@ export function ProblemWorkServices({
         </div>
       </section>
 
-      {/* Delivered Order System */}
+      {/* Delivered Order System dark CTA showcase band */}
       <section
         id="delivered-orders"
-        className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section"
+        className="bg-mdb-canvas py-14 lg:py-20 px-4 sm:px-6 lg:px-8"
       >
         <Reveal
           y={20}
-          className="rounded-lg bg-light-primary text-light-on-primary p-gutter-lg lg:p-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center"
+          className="max-w-[1280px] mx-auto rounded-[16px] bg-mdb-teal-deep text-mdb-on-dark bg-[radial-gradient(ellipse_at_bottom_left,rgba(0,104,74,0.32),transparent_58%)] p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
         >
-          <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span className="self-start inline-flex items-center rounded-sm bg-light-lime-container text-light-on-lime-container px-2.5 py-1 font-mono text-label-sm">
+          <div className="lg:col-span-6 flex flex-col gap-5">
+            <span className="self-start inline-flex items-center rounded-full bg-mdb-green text-mdb-on-primary px-3 py-1 text-[12px] font-semibold">
               Delivered Order System
             </span>
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
+            <h2 className="font-headline text-[30px] leading-[1.18] tracking-[-0.02em] lg:text-[40px] lg:leading-[1.15] font-medium text-mdb-on-dark text-balance">
               Selling on Facebook? Stop losing paid orders before delivery.
             </h2>
-            <p className="font-body text-body-md lg:text-body-lg text-light-on-primary/90 text-pretty">
+            <p className="text-[16px] lg:text-[17px] leading-[1.55] text-mdb-on-dark-muted text-pretty">
               Every order you lose after the ad click is money you already paid
               for. We run the order flow so more of it gets delivered.
             </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-gutter-md lg:pt-gutter-sm">
+            <div className="pt-1">
               <motion.a
                 href="#contact"
                 whileHover={{ y: -2 }}
@@ -293,30 +311,30 @@ export function ProblemWorkServices({
                   e.preventDefault();
                   onBookReview('Delivered Order System (Facebook sellers)');
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] gap-gutter-sm rounded-md bg-light-lime-container text-light-on-lime-container px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[46px] gap-2 rounded-full bg-mdb-green text-mdb-on-primary px-7 py-3 text-[14px] font-semibold hover:bg-mdb-primary-deep active:bg-mdb-primary-pressed transition-colors duration-150 whitespace-nowrap"
               >
                 <span>See the 14 day pilot</span>
-                <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </motion.a>
             </div>
-            <p className="font-mono text-label-sm text-light-on-primary-container">
+            <p className="font-mono text-[12px] text-mdb-green">
               Pilot starts at 7,500 taka for qualified Bangladesh sellers.
             </p>
           </div>
 
-          <StaggerGrid className="lg:col-span-6 flex flex-col gap-gutter-sm" stagger={0.06}>
+          <StaggerGrid className="lg:col-span-6 flex flex-col gap-3" stagger={0.06}>
             {DELIVERED_FEATURES.map((feature) => (
               <StaggerItem key={feature.title}>
-                <div className="rounded bg-light-primary-container p-gutter-md flex items-start gap-gutter-sm lg:gap-gutter-md">
+                <div className="rounded-[12px] bg-mdb-teal-card border border-[#1f3b4a] p-4 sm:p-5 flex items-start gap-3.5">
                   <CheckCircle2
-                    className="w-5 h-5 text-light-lime-container mt-0.5 shrink-0"
+                    className="w-5 h-5 text-mdb-green mt-0.5 shrink-0"
                     aria-hidden="true"
                   />
                   <div>
-                    <h3 className="font-headline text-title-md text-light-on-primary">
+                    <h3 className="font-headline text-[16px] font-semibold text-mdb-on-dark">
                       {feature.title}
                     </h3>
-                    <p className="font-body text-body-sm text-light-on-primary/85 text-balance">
+                    <p className="text-[14px] leading-[1.5] text-mdb-on-dark-muted text-balance">
                       {feature.description}
                     </p>
                   </div>
