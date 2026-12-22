@@ -47,7 +47,7 @@ function AppShell() {
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-light-lime-container focus:text-light-on-lime-container focus:px-4 focus:py-2 focus:font-label focus:text-label-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-light-lime-container focus:text-light-on-lime-container focus:px-4 focus:py-2 focus:font-label focus:text-label-lg"
       >
         Skip to content
       </a>

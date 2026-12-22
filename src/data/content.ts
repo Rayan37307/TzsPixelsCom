@@ -8,6 +8,8 @@ export interface BrandItem {
   domain?: string;
   slug: string;
   logoSrc: string;
+  width: number;
+  height: number;
   isLightText?: boolean;
   hasWorkCard?: boolean;
 }
@@ -30,6 +32,8 @@ export interface WorkItem {
   category: string;
   description: string;
   thumbnailSrc: string;
+  width: number;
+  height: number;
 }
 
 export interface ServiceItem {
@@ -68,12 +72,6 @@ export interface PricingTier {
   formOption: string;
 }
 
-export interface InsightItem {
-  status: string;
-  title: string;
-  description: string;
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -84,7 +82,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', href: '#services' },
   { label: 'Delivered Orders', href: '#delivered-orders' },
   { label: 'About', href: '#why-tzs' },
-  { label: 'Insights', href: '#insights' },
 ];
 
 export const TRUSTED_BRANDS: BrandItem[] = [
@@ -93,6 +90,8 @@ export const TRUSTED_BRANDS: BrandItem[] = [
     domain: 'skinlookbd.com',
     slug: 'skinlookbd',
     logoSrc: '/assets/aistudio/skinlookbd_32d97da6.webp',
+    width: 489,
+    height: 200,
     hasWorkCard: true,
   },
   {
@@ -100,6 +99,8 @@ export const TRUSTED_BRANDS: BrandItem[] = [
     domain: 'boibarta.com',
     slug: 'boibarta',
     logoSrc: '/assets/aistudio/boibarta_bab4168a.webp',
+    width: 540,
+    height: 124,
     hasWorkCard: true,
   },
   {
@@ -107,6 +108,8 @@ export const TRUSTED_BRANDS: BrandItem[] = [
     domain: 'perfumeheaven.com.bd',
     slug: 'perfumeheaven',
     logoSrc: '/assets/aistudio/perfumeheaven_80209711.webp',
+    width: 520,
+    height: 138,
     isLightText: true,
     hasWorkCard: true,
   },
@@ -115,33 +118,45 @@ export const TRUSTED_BRANDS: BrandItem[] = [
     domain: 'glamelabd.com',
     slug: 'glamelabd',
     logoSrc: '/assets/aistudio/glamelabd_01d7c3aa.webp',
+    width: 520,
+    height: 166,
     hasWorkCard: true,
   },
   {
     name: 'Dot & Key Skincare',
     slug: 'dotandkey',
     logoSrc: '/assets/aistudio/dotandkey_041c6584.webp',
+    width: 599,
+    height: 200,
   },
   {
     name: 'Shajba',
     slug: 'shajba',
     logoSrc: '/assets/aistudio/shajba_fbeacb6e.webp',
+    width: 637,
+    height: 200,
   },
   {
     name: 'Innovist Bangladesh',
     slug: 'innovistbd',
     logoSrc: '/assets/aistudio/innovistbd_946fb41d.webp',
+    width: 600,
+    height: 124,
     isLightText: true,
   },
   {
     name: 'WishCare BD',
     slug: 'wishcarebd',
     logoSrc: '/assets/aistudio/wishcarebd_37300ec8.webp',
+    width: 823,
+    height: 200,
   },
   {
     name: 'TZS International',
     slug: 'tzsinternational',
     logoSrc: '/assets/aistudio/tzsinternational_3047881c.webp',
+    width: 609,
+    height: 200,
   },
 ];
 
@@ -195,6 +210,8 @@ export const WORK_ITEMS: WorkItem[] = [
     description:
       'A conversion-focused storefront with strong sale structure, search, and category navigation.',
     thumbnailSrc: '/assets/aistudio/image_6072d858.png',
+    width: 1882,
+    height: 1025,
   },
   {
     index: '02',
@@ -206,6 +223,8 @@ export const WORK_ITEMS: WorkItem[] = [
     description:
       'An online bookstore built around clear category browsing and a simple path to order.',
     thumbnailSrc: '/assets/aistudio/image_70171003.png',
+    width: 1881,
+    height: 1023,
   },
   {
     index: '03',
@@ -217,6 +236,8 @@ export const WORK_ITEMS: WorkItem[] = [
     description:
       'A fragrance and beauty storefront with wide category coverage and a simple purchase flow.',
     thumbnailSrc: '/assets/aistudio/image_c2a3feb5.png',
+    width: 1881,
+    height: 1017,
   },
   {
     index: '04',
@@ -228,6 +249,8 @@ export const WORK_ITEMS: WorkItem[] = [
     description:
       'A beauty storefront built for high-volume browsing across skincare, hair, and makeup.',
     thumbnailSrc: '/assets/aistudio/image_3a9b94b2.png',
+    width: 1877,
+    height: 1025,
   },
   {
     index: '05',
@@ -239,6 +262,8 @@ export const WORK_ITEMS: WorkItem[] = [
     description:
       'A food and snacks storefront organised by category for quick, low-friction ordering.',
     thumbnailSrc: '/assets/aistudio/image_6c98c6fd.png',
+    width: 1886,
+    height: 1027,
   },
   {
     index: '06',
@@ -250,6 +275,8 @@ export const WORK_ITEMS: WorkItem[] = [
     description:
       'A cosmetics storefront with a broad brand catalogue and a clear product-to-order flow.',
     thumbnailSrc: '/assets/aistudio/image_2c4129cf.png',
+    width: 1882,
+    height: 1023,
   },
 ];
 
@@ -336,7 +363,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     index: '01',
     title: 'Growth review',
     description:
-      'We look at your store, ads, data and order flow — and tell you where money is escaping.',
+      'We look at your store, ads, data and order flow, then tell you where money is escaping.',
     meta: 'Free, qualified brands',
   },
   {
@@ -364,7 +391,7 @@ export const PROMISES: PromiseItem[] = [
   {
     title: 'Focused on profit',
     description:
-      'We measure success by the money you keep — not just sales, clicks, or impressions.',
+      'We measure success by the money you keep, not just sales, clicks, or impressions.',
     icon: 'wallet',
   },
   {
@@ -403,7 +430,7 @@ export const PRICING_TIERS: PricingTier[] = [
     label: 'Custom scope',
     title: 'Growth Sprint',
     description:
-      'A scoped build — store, ads, content or software — with a written quote before work starts.',
+      'A scoped build (store, ads, content or software) with a written quote before work starts.',
     ctaLabel: 'Get a quote',
     formOption: 'Ecommerce Growth',
   },
@@ -417,27 +444,6 @@ export const PRICING_TIERS: PricingTier[] = [
   },
 ];
 
-export const INSIGHTS: InsightItem[] = [
-  {
-    status: 'Coming soon',
-    title: 'Why COD return rate is a profit problem, not a courier problem.',
-    description:
-      'Returns are rarely about the courier. They’re about confirmation, expectation, and who replies at night.',
-  },
-  {
-    status: 'Coming soon',
-    title: 'The 7 leaks in a Bangladesh beauty store.',
-    description:
-      'From the first click to the delivered order — the seven places money escapes, ranked by impact.',
-  },
-  {
-    status: 'Coming soon',
-    title: 'What we check in a 14 day ecommerce audit.',
-    description:
-      'The exact checklist we run through your store, ads, data and order flow before we recommend anything.',
-  },
-];
-
 export const FAQS: FaqItem[] = [
   {
     question: 'What budget do we need?',
@@ -447,22 +453,22 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Do you work with Facebook-only sellers?',
     answer:
-      'Yes — that’s exactly who the Delivered Order System is built for. If you sell through Facebook and COD, we can run your order flow and cut the orders lost after the click.',
+      'Yes. That’s exactly who the Delivered Order System is built for. If you sell through Facebook and COD, we can run your order flow and cut the orders lost after the click.',
   },
   {
     question: 'Can you work with our existing team?',
     answer:
-      'Yes. We fit around your team rather than replacing it. Use one service or all four — you choose what you need.',
+      'Yes. We fit around your team rather than replacing it. Use one service or all four, whichever you need.',
   },
   {
     question: 'Who owns ad accounts and data?',
     answer:
-      'You do. Everything is set up in your name — ad accounts, analytics, files, and access. We hand over everything we make.',
+      'You do. Everything is set up in your name: ad accounts, analytics, files, and access. We hand over everything we make.',
   },
   {
     question: 'What happens in the first 14 days?',
     answer:
-      'We audit your store, ads, data and order flow, then rank every leak by money impact. You get a written plan with a quote — no obligation, no pitch deck.',
+      'We audit your store, ads, data and order flow, then rank every leak by money impact. You get a written plan with a quote. No obligation, no pitch deck.',
   },
   {
     question: 'How do we get started?',

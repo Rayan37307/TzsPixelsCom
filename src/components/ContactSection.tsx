@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, CheckCircle2, Mail } from 'lucide-react';
+import { CheckCircle2, Mail } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ORDER_RANGES, SERVICE_OPTIONS } from '../data/content';
 import { Reveal } from './MotionPrimitives';
@@ -100,7 +100,10 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="border-t border-light-outline-variant">
+    <section
+      id="contact"
+      className="border-t border-light-outline-variant bg-light-surface-container-low"
+    >
       <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
         {/* Left info */}
         <Reveal className="lg:col-span-5 flex flex-col gap-gutter-md lg:gap-gutter-lg">
@@ -138,15 +141,9 @@ export function ContactSection({
               <dd>
                 <a
                   href="mailto:partners@tzspixels.com?subject=WhatsApp%20growth%20review%20request"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const el = document.getElementById('growth-review-name');
-                    el?.focus();
-                  }}
-                  className="inline-flex items-center gap-gutter-xs font-body text-title-md text-light-lime hover:underline"
+                  className="inline-flex items-center min-h-[44px] font-body text-title-md text-light-lime hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
                 >
-                  <span>Chat with us on WhatsApp</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  Ask for our WhatsApp number
                 </a>
               </dd>
             </div>
@@ -163,7 +160,7 @@ export function ContactSection({
                 Base
               </dt>
               <dd className="font-body text-body-md text-light-on-surface">
-                Dhaka, Bangladesh — serving brands online.
+                Dhaka, Bangladesh (serving brands online).
               </dd>
             </div>
           </dl>
@@ -181,7 +178,7 @@ export function ContactSection({
               <h3 className="font-headline text-title-lg text-light-on-surface">
                 Tell us about your brand
               </h3>
-              <span className="self-start sm:self-auto inline-flex items-center rounded-full bg-light-lime-container text-light-on-lime-container px-2.5 lg:px-3 py-0.5 font-mono text-label-sm whitespace-nowrap shrink-0">
+              <span className="self-start sm:self-auto inline-flex items-center rounded-sm bg-light-lime-container text-light-on-lime-container px-2.5 lg:px-3 py-0.5 font-mono text-label-sm whitespace-nowrap shrink-0">
                 Reply within 4 business hours
               </span>
             </div>
@@ -197,7 +194,7 @@ export function ContactSection({
                     aria-hidden="true"
                   />
                   <p className="font-body text-body-md text-light-on-surface">
-                    Thanks, {submittedName}. Request received — a senior partner
+                    Thanks, {submittedName}. Request received: a senior partner
                     will reply within 4 business hours.
                   </p>
                 </div>
@@ -211,7 +208,7 @@ export function ContactSection({
                       // ignore
                     }
                   }}
-                  className="font-mono text-label-sm text-light-lime hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center min-h-[44px] px-2 font-mono text-label-sm text-light-lime hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Dismiss
                 </button>
@@ -355,16 +352,16 @@ export function ContactSection({
                 type="submit"
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full sm:w-auto self-start inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-xl py-3.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer"
+                className="w-full sm:w-auto self-start inline-flex items-center justify-center min-h-[48px] gap-gutter-sm rounded-md bg-light-lime-container text-light-on-lime-container px-gutter-xl py-3.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change"
               >
                 Request my growth review
               </motion.button>
               <p className="font-body text-body-sm text-light-on-surface-variant">
-                No commitment. We use your details only to reply — see our{' '}
+                No commitment. We use your details only to reply. See our{' '}
                 <button
                   type="button"
                   onClick={onOpenPrivacy}
-                  className="text-light-on-surface underline hover:text-light-lime cursor-pointer"
+                  className="text-light-on-surface underline hover:text-light-lime"
                 >
                   privacy policy
                 </button>

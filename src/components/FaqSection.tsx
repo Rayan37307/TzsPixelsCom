@@ -10,18 +10,18 @@ export function FaqSection() {
   return (
     <section
       id="questions"
-      className="border-t border-light-outline-variant bg-light-surface-container-low"
+      className="border-t border-light-outline-variant"
     >
       <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
         <Reveal className="lg:col-span-5 flex flex-col gap-gutter-sm">
           <span className="font-mono text-label-sm text-light-lime">
-            08 / Questions
+            07 / Questions
           </span>
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
             Straight answers.
           </h2>
           <p className="font-body text-body-md text-light-on-surface-variant max-w-prose">
-            The questions we’re asked most — answered the way we’d answer on a
+            The questions we’re asked most, answered the way we’d answer on a
             call.
           </p>
         </Reveal>

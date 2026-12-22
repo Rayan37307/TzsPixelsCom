@@ -34,7 +34,7 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
               e.preventDefault();
               onBookReview();
             }}
-            className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change whitespace-nowrap"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] rounded-md bg-light-lime-container text-light-on-lime-container px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change whitespace-nowrap"
           >
             Book a growth review
           </motion.a>
@@ -50,13 +50,15 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
               <img
                 src="/assets/aistudio/cd98184e-cde3-4f69-b45f-fb16a0179829_b4549791.jpg"
                 alt="TZS Pixels logo"
+                width={1600}
+                height={1600}
                 className="w-8 h-8 lg:w-9 lg:h-9 rounded-md object-cover border border-light-inverse-on-surface/15 shrink-0"
               />
               <span>TZS PIXELS</span>
             </a>
-            <p className="font-body text-body-sm lg:text-body-md text-light-inverse-on-surface/75 max-w-prose">
+            <p className="font-body text-body-sm lg:text-body-md text-light-inverse-on-surface/80 max-w-prose">
               The commerce growth partner for ambitious online brands. One
-              senior team for store, ads, content and software — measured on
+              senior team for store, ads, content and software, measured on
               profit.
             </p>
           </div>
@@ -140,15 +142,6 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="#insights"
-                    onClick={(e) => handleAnchor(e, '#insights')}
-                    className="hover:text-light-lime-container transition-colors"
-                  >
-                    Insights
-                  </a>
-                </li>
-                <li>
-                  <a
                     href="#questions"
                     onClick={(e) => handleAnchor(e, '#questions')}
                     className="hover:text-light-lime-container transition-colors"
@@ -201,7 +194,7 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-gutter-md lg:pt-gutter-lg border-t border-light-inverse-on-surface/15 flex flex-row items-center justify-between gap-gutter-sm lg:gap-gutter-md font-body text-body-sm text-light-inverse-on-surface/65">
+        <div className="pt-gutter-md lg:pt-gutter-lg border-t border-light-inverse-on-surface/15 flex flex-row items-center justify-between gap-gutter-sm lg:gap-gutter-md font-body text-body-sm text-light-inverse-on-surface/80">
           <span>
             <span className="sm:hidden">© 2026 TZS Pixels</span>
             <span className="hidden sm:inline">

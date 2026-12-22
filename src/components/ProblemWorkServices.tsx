@@ -47,7 +47,7 @@ export function ProblemWorkServices({
 
   return (
     <>
-      {/* 01 The problem */}
+      {/* 01 The problem: editorial hairline ledger for distinct section rhythm */}
       <section
         id="problem"
         className="border-t border-light-outline-variant bg-light-surface-container-low"
@@ -66,31 +66,25 @@ export function ProblemWorkServices({
             <div className="lg:col-span-5">
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                 Traffic is only expensive when it leaks. We find where the money
-                escapes — then fix it in order of impact.
+                escapes, then fix it in order of impact.
               </p>
             </div>
           </Reveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <StaggerGrid className="border-t border-light-outline-variant divide-y divide-light-outline-variant">
             {LEAK_CARDS.map((card) => (
-              <StaggerItem key={card.index} className="h-full">
-                <motion.article
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors duration-state-change p-gutter-md lg:p-gutter-lg"
-                >
-                  <header className="flex flex-col gap-gutter-xs">
-                    <span className="font-mono text-label-sm text-light-lime">
-                      {card.index}
-                    </span>
-                    <h3 className="font-headline text-title-lg text-light-on-surface">
-                      {card.title}
-                    </h3>
-                  </header>
-                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+              <StaggerItem key={card.index}>
+                <article className="py-6 lg:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-start md:items-center">
+                  <span className="md:col-span-1 font-mono text-label-sm text-light-lime">
+                    {card.index}
+                  </span>
+                  <h3 className="md:col-span-3 font-headline text-title-lg text-light-on-surface">
+                    {card.title}
+                  </h3>
+                  <p className="md:col-span-5 font-body text-body-md text-light-on-surface-variant text-pretty">
                     {card.description}
                   </p>
-                  <footer className="pt-gutter-xs lg:pt-gutter-sm">
+                  <div className="md:col-span-3 md:flex md:justify-end">
                     <a
                       href={card.targetHref}
                       onClick={(e) => {
@@ -100,13 +94,13 @@ export function ProblemWorkServices({
                           scrollTo(card.targetHref, { offset: -72 });
                         }
                       }}
-                      className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-lime transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
+                      className="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-light-on-surface hover:text-light-lime transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm whitespace-nowrap"
                     >
                       <span>{card.actionLabel}</span>
                       <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
                     </a>
-                  </footer>
-                </motion.article>
+                  </div>
+                </article>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -128,7 +122,7 @@ export function ProblemWorkServices({
             <div className="lg:col-span-5">
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                 No invented results. Here is what we built and the problem it
-                solves — the live stores are one click away.
+                solves. The live stores are one click away.
               </p>
             </div>
           </Reveal>
@@ -146,20 +140,22 @@ export function ProblemWorkServices({
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -3 }}
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
                     className={`group h-full flex flex-col rounded-md border overflow-hidden transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                       isHighlighted
                         ? 'bg-light-lime-container/25 border-light-primary'
-                        : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low'
+                        : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary'
                     }`}
                   >
                     <div className="w-full overflow-hidden border-b border-light-outline-variant bg-light-surface-container">
                       <img
                         src={item.thumbnailSrc}
                         alt={`${item.name} homepage preview`}
+                        width={item.width}
+                        height={item.height}
                         loading="lazy"
-                        className="w-full h-auto block transition-transform duration-surface-enter ease-surface-enter group-hover:scale-[1.03]"
+                        className="w-full h-auto block transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                       />
                     </div>
                     <div className="flex-1 flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md p-gutter-md lg:p-gutter-lg">
@@ -189,7 +185,7 @@ export function ProblemWorkServices({
             })}
           </StaggerGrid>
 
-          <Reveal className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <Reveal className="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
             <span className="font-headline text-title-lg text-light-on-surface">
               Your brand could be next.
             </span>
@@ -201,7 +197,7 @@ export function ProblemWorkServices({
                 e.preventDefault();
                 onBookReview();
               }}
-              className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-lg py-3 sm:py-2.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] rounded-md bg-light-lime-container text-light-on-lime-container px-gutter-lg py-2.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change whitespace-nowrap"
             >
               Book a growth review
             </motion.a>
@@ -227,7 +223,7 @@ export function ProblemWorkServices({
             <div className="lg:col-span-5">
               <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
                 Each is a system with a measurable job. Use one, or use all four
-                together — they’re built to connect.
+                together. They are built to connect.
               </p>
             </div>
           </Reveal>
@@ -235,11 +231,7 @@ export function ProblemWorkServices({
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md lg:gap-gutter-lg items-stretch">
             {SERVICES.map((service) => (
               <StaggerItem key={service.index} className="h-full">
-                <motion.article
-                  whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors duration-state-change p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md"
-                >
+                <article className="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-label-sm text-light-lime">
                       {service.index}
@@ -265,7 +257,7 @@ export function ProblemWorkServices({
                       </li>
                     ))}
                   </ul>
-                </motion.article>
+                </article>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -278,17 +270,17 @@ export function ProblemWorkServices({
         className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section"
       >
         <Reveal
-          y={24}
+          y={20}
           className="rounded-lg bg-light-primary text-light-on-primary p-gutter-lg lg:p-section-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center"
         >
           <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-            <span className="self-start inline-flex items-center rounded-full bg-light-lime-container text-light-on-lime-container px-3 py-1 font-mono text-label-sm">
+            <span className="self-start inline-flex items-center rounded-sm bg-light-lime-container text-light-on-lime-container px-2.5 py-1 font-mono text-label-sm">
               Delivered Order System
             </span>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-primary text-balance">
               Selling on Facebook? Stop losing paid orders before delivery.
             </h2>
-            <p className="font-body text-body-md lg:text-body-lg text-light-on-primary/85 text-pretty">
+            <p className="font-body text-body-md lg:text-body-lg text-light-on-primary/90 text-pretty">
               Every order you lose after the ad click is money you already paid
               for. We run the order flow so more of it gets delivered.
             </p>
@@ -301,7 +293,7 @@ export function ProblemWorkServices({
                   e.preventDefault();
                   onBookReview('Delivered Order System (Facebook sellers)');
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change whitespace-nowrap"
+                className="w-full sm:w-auto inline-flex items-center justify-center min-h-[44px] gap-gutter-sm rounded-md bg-light-lime-container text-light-on-lime-container px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change whitespace-nowrap"
               >
                 <span>See the 14 day pilot</span>
                 <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -312,7 +304,7 @@ export function ProblemWorkServices({
             </p>
           </div>
 
-          <StaggerGrid className="lg:col-span-6 flex flex-col gap-gutter-sm" stagger={0.07}>
+          <StaggerGrid className="lg:col-span-6 flex flex-col gap-gutter-sm" stagger={0.06}>
             {DELIVERED_FEATURES.map((feature) => (
               <StaggerItem key={feature.title}>
                 <div className="rounded bg-light-primary-container p-gutter-md flex items-start gap-gutter-sm lg:gap-gutter-md">
@@ -324,7 +316,7 @@ export function ProblemWorkServices({
                     <h3 className="font-headline text-title-md text-light-on-primary">
                       {feature.title}
                     </h3>
-                    <p className="font-body text-body-sm text-light-on-primary/80 text-balance">
+                    <p className="font-body text-body-sm text-light-on-primary/85 text-balance">
                       {feature.description}
                     </p>
                   </div>

@@ -54,7 +54,7 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close dialog"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-lime-container transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface-container text-light-on-surface hover:bg-light-lime-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -94,7 +94,7 @@ export function LegalModal({ doc, onClose }: LegalModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-lg py-2.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center min-h-[44px] rounded-md bg-light-lime-container text-light-on-lime-container px-gutter-lg py-2.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors cursor-pointer"
               >
                 Close
               </button>
