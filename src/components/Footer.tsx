@@ -1,4 +1,8 @@
+import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import type { MouseEvent } from 'react';
+import { Reveal } from './MotionPrimitives';
+import { useSmoothScroll } from './SmoothScroll';
 
 interface FooterProps {
   onBookReview: () => void;
@@ -6,15 +10,26 @@ interface FooterProps {
 }
 
 export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
+  const { scrollTo } = useSmoothScroll();
+
+  const handleAnchor = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      scrollTo(href, { offset: href === '#top' ? 0 : -72 });
+    }
+  };
+
   return (
     <footer className="border-t border-light-outline-variant bg-light-inverse-surface text-light-inverse-on-surface">
       <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md lg:gap-gutter-lg pb-gutter-lg lg:pb-gutter-xl border-b border-light-inverse-on-surface/15">
+        <Reveal className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md lg:gap-gutter-lg pb-gutter-lg lg:pb-gutter-xl border-b border-light-inverse-on-surface/15">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-inverse-on-surface">
             Let’s stop the leaks.
           </h2>
-          <a
+          <motion.a
             href="#contact"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
             onClick={(e) => {
               e.preventDefault();
               onBookReview();
@@ -22,13 +37,14 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
             className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-lg py-3 font-label text-label-lg hover:bg-light-surface-container-lowest transition-colors duration-state-change whitespace-nowrap"
           >
             Book a growth review
-          </a>
-        </div>
+          </motion.a>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
           <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
             <a
               href="#top"
+              onClick={(e) => handleAnchor(e, '#top')}
               className="inline-flex items-center gap-gutter-sm font-headline text-title-lg text-light-inverse-on-surface w-fit focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-lime-container rounded-sm"
             >
               <img
@@ -52,22 +68,38 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
               </span>
               <ul className="flex flex-col gap-gutter-xs font-body text-body-sm text-light-inverse-on-surface/80">
                 <li>
-                  <a href="#services" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#services"
+                    onClick={(e) => handleAnchor(e, '#services')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Ecommerce Growth
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#services"
+                    onClick={(e) => handleAnchor(e, '#services')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Digital Marketing
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#services"
+                    onClick={(e) => handleAnchor(e, '#services')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Content Production
                   </a>
                 </li>
                 <li>
-                  <a href="#services" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#services"
+                    onClick={(e) => handleAnchor(e, '#services')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Software Development
                   </a>
                 </li>
@@ -80,30 +112,47 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
               </span>
               <ul className="flex flex-col gap-gutter-xs font-body text-body-sm text-light-inverse-on-surface/80">
                 <li>
-                  <a href="#work" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#work"
+                    onClick={(e) => handleAnchor(e, '#work')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Selected work
                   </a>
                 </li>
                 <li>
-                  <a href="#why-tzs" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#why-tzs"
+                    onClick={(e) => handleAnchor(e, '#why-tzs')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Why us
                   </a>
                 </li>
                 <li>
                   <a
                     href="#delivered-orders"
+                    onClick={(e) => handleAnchor(e, '#delivered-orders')}
                     className="hover:text-light-lime-container transition-colors"
                   >
                     Delivered Orders
                   </a>
                 </li>
                 <li>
-                  <a href="#insights" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#insights"
+                    onClick={(e) => handleAnchor(e, '#insights')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Insights
                   </a>
                 </li>
                 <li>
-                  <a href="#questions" className="hover:text-light-lime-container transition-colors">
+                  <a
+                    href="#questions"
+                    onClick={(e) => handleAnchor(e, '#questions')}
+                    className="hover:text-light-lime-container transition-colors"
+                  >
                     Questions
                   </a>
                 </li>
@@ -176,6 +225,7 @@ export function Footer({ onBookReview, onOpenLegal }: FooterProps) {
             </button>
             <a
               href="#top"
+              onClick={(e) => handleAnchor(e, '#top')}
               className="inline-flex items-center gap-gutter-xs text-light-lime-container hover:underline whitespace-nowrap"
             >
               <span>Back to top</span>

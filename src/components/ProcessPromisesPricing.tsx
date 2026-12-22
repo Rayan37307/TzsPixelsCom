@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
   BadgeCheck,
@@ -12,6 +13,7 @@ import {
   PROMISES,
   type PromiseItem,
 } from '../data/content';
+import { Reveal, StaggerGrid, StaggerItem } from './MotionPrimitives';
 
 interface ProcessPromisesPricingProps {
   onBookReview: (serviceOption?: string) => void;
@@ -42,45 +44,48 @@ export function ProcessPromisesPricing({
         className="border-t border-light-outline-variant bg-light-surface-container-low"
       >
         <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-sm">
+          <Reveal className="flex flex-col gap-gutter-sm">
             <span className="font-mono text-label-sm text-light-lime">
               04 / How we work
             </span>
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance">
               A straight path from leak to fixed.
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
             {PROCESS_STEPS.map((step) => (
-              <article
-                key={step.index}
-                className="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md"
-              >
-                <div className="flex flex-col gap-gutter-sm">
-                  <span className="font-mono text-label-sm text-light-lime">
-                    {step.index}
+              <StaggerItem key={step.index} className="h-full">
+                <motion.article
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary/60 transition-colors duration-state-change p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md"
+                >
+                  <div className="flex flex-col gap-gutter-sm">
+                    <span className="font-mono text-label-sm text-light-lime">
+                      {step.index}
+                    </span>
+                    <h3 className="font-headline text-title-lg text-light-on-surface">
+                      {step.title}
+                    </h3>
+                    <p className="font-body text-body-md text-light-on-surface-variant">
+                      {step.description}
+                    </p>
+                  </div>
+                  <span className="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">
+                    {step.meta}
                   </span>
-                  <h3 className="font-headline text-title-lg text-light-on-surface">
-                    {step.title}
-                  </h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
-                    {step.description}
-                  </p>
-                </div>
-                <span className="font-mono text-label-sm text-light-on-surface border-t border-light-outline-variant pt-gutter-sm">
-                  {step.meta}
-                </span>
-              </article>
+                </motion.article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* 05 Why TZS */}
       <section id="why-tzs" className="border-t border-light-outline-variant">
         <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
             <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
               <span className="font-mono text-label-sm text-light-lime">
                 05 / Why TZS
@@ -95,24 +100,30 @@ export function ProcessPromisesPricing({
                 with us actually means.
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg">
+          <StaggerGrid
+            stagger={0.06}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg"
+          >
             {PROMISES.map((promise) => (
-              <div
-                key={promise.title}
-                className="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-xs lg:gap-gutter-sm"
-              >
-                <PromiseIcon icon={promise.icon} />
-                <h3 className="font-headline text-title-lg text-light-on-surface">
-                  {promise.title}
-                </h3>
-                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  {promise.description}
-                </p>
-              </div>
+              <StaggerItem key={promise.title} className="h-full">
+                <motion.div
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary/60 transition-colors duration-state-change p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-xs lg:gap-gutter-sm"
+                >
+                  <PromiseIcon icon={promise.icon} />
+                  <h3 className="font-headline text-title-lg text-light-on-surface">
+                    {promise.title}
+                  </h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    {promise.description}
+                  </p>
+                </motion.div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
@@ -122,7 +133,7 @@ export function ProcessPromisesPricing({
         className="border-t border-light-outline-variant bg-light-surface-container-low"
       >
         <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
             <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
               <span className="font-mono text-label-sm text-light-lime">
                 06 / Pricing
@@ -137,62 +148,68 @@ export function ProcessPromisesPricing({
                 written quote always comes before any paid work.
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <StaggerGrid
+            stagger={0.06}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg items-stretch"
+          >
             {PRICING_TIERS.map((tier) => (
-              <article
-                key={tier.title}
-                className={`h-full flex flex-col justify-between gap-gutter-md lg:gap-gutter-lg rounded-md bg-light-surface-container-lowest p-gutter-md lg:p-gutter-lg ${
-                  tier.highlighted
-                    ? 'border-2 border-light-primary'
-                    : 'border border-light-outline-variant'
-                }`}
-              >
-                <div className="flex flex-col gap-gutter-xs lg:gap-gutter-sm">
-                  {tier.highlighted ? (
-                    <span className="self-start inline-flex items-center rounded-full bg-light-lime-container text-light-on-lime-container px-2.5 py-0.5 font-mono text-label-sm tabular-nums">
-                      {tier.label}
-                    </span>
-                  ) : (
-                    <span className="font-mono text-label-sm text-light-on-surface-variant">
-                      {tier.title === 'Growth Review' ? (
-                        <span className="text-light-lime">{tier.label}</span>
-                      ) : (
-                        tier.label
-                      )}
-                    </span>
-                  )}
-                  <h3 className="font-headline text-title-lg text-light-on-surface">
-                    {tier.title}
-                  </h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    {tier.description}
-                  </p>
-                </div>
-                <footer className="pt-gutter-sm lg:pt-gutter-md border-t border-light-outline-variant">
-                  <a
-                    href="#contact"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onBookReview(tier.formOption);
-                    }}
-                    className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-lime transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
-                  >
-                    <span>{tier.ctaLabel}</span>
-                    <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
-                  </a>
-                </footer>
-              </article>
+              <StaggerItem key={tier.title} className="h-full">
+                <motion.article
+                  whileHover={{ y: -4 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className={`h-full flex flex-col justify-between gap-gutter-md lg:gap-gutter-lg rounded-md bg-light-surface-container-lowest p-gutter-md lg:p-gutter-lg transition-colors duration-state-change ${
+                    tier.highlighted
+                      ? 'border-2 border-light-primary'
+                      : 'border border-light-outline-variant hover:border-light-primary/60'
+                  }`}
+                >
+                  <div className="flex flex-col gap-gutter-xs lg:gap-gutter-sm">
+                    {tier.highlighted ? (
+                      <span className="self-start inline-flex items-center rounded-full bg-light-lime-container text-light-on-lime-container px-2.5 py-0.5 font-mono text-label-sm tabular-nums">
+                        {tier.label}
+                      </span>
+                    ) : (
+                      <span className="font-mono text-label-sm text-light-on-surface-variant">
+                        {tier.title === 'Growth Review' ? (
+                          <span className="text-light-lime">{tier.label}</span>
+                        ) : (
+                          tier.label
+                        )}
+                      </span>
+                    )}
+                    <h3 className="font-headline text-title-lg text-light-on-surface">
+                      {tier.title}
+                    </h3>
+                    <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                      {tier.description}
+                    </p>
+                  </div>
+                  <footer className="pt-gutter-sm lg:pt-gutter-md border-t border-light-outline-variant">
+                    <a
+                      href="#contact"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onBookReview(tier.formOption);
+                      }}
+                      className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface hover:text-light-lime transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
+                    >
+                      <span>{tier.ctaLabel}</span>
+                      <ArrowRight className="w-[18px] h-[18px]" aria-hidden="true" />
+                    </a>
+                  </footer>
+                </motion.article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* 07 Insights */}
       <section id="insights" className="border-t border-light-outline-variant">
         <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section flex flex-col gap-gutter-lg lg:gap-gutter-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm lg:gap-gutter-lg items-end">
             <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
               <span className="font-mono text-label-sm text-light-lime">
                 07 / Insights
@@ -207,26 +224,29 @@ export function ProcessPromisesPricing({
                 — these are the leaks we fix every week.
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch">
             {INSIGHTS.map((insight) => (
-              <article
-                key={insight.title}
-                className="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-sm lg:gap-gutter-md"
-              >
-                <span className="self-start inline-flex items-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface-variant">
-                  {insight.status}
-                </span>
-                <h3 className="font-headline text-title-lg text-light-on-surface text-balance">
-                  {insight.title}
-                </h3>
-                <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-                  {insight.description}
-                </p>
-              </article>
+              <StaggerItem key={insight.title} className="h-full">
+                <motion.article
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary/60 transition-colors duration-state-change p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-sm lg:gap-gutter-md"
+                >
+                  <span className="self-start inline-flex items-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-2.5 py-0.5 font-mono text-label-sm text-light-on-surface-variant">
+                    {insight.status}
+                  </span>
+                  <h3 className="font-headline text-title-lg text-light-on-surface text-balance">
+                    {insight.title}
+                  </h3>
+                  <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    {insight.description}
+                  </p>
+                </motion.article>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
     </>

@@ -1,6 +1,8 @@
+import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, Mail } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { ORDER_RANGES, SERVICE_OPTIONS } from '../data/content';
+import { Reveal } from './MotionPrimitives';
 
 interface ContactSectionProps {
   selectedService: string;
@@ -101,7 +103,7 @@ export function ContactSection({
     <section id="contact" className="border-t border-light-outline-variant">
       <div className="max-w-[1240px] mx-auto px-gutter-md lg:px-page-margin py-section-sm lg:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl">
         {/* Left info */}
-        <div className="lg:col-span-5 flex flex-col gap-gutter-md lg:gap-gutter-lg">
+        <Reveal className="lg:col-span-5 flex flex-col gap-gutter-md lg:gap-gutter-lg">
           <div className="flex flex-col gap-gutter-sm">
             <span className="font-mono text-label-sm text-light-lime">
               Talk to us
@@ -165,10 +167,10 @@ export function ContactSection({
               </dd>
             </div>
           </dl>
-        </div>
+        </Reveal>
 
         {/* Right form */}
-        <div className="lg:col-span-7">
+        <Reveal delay={0.08} className="lg:col-span-7">
           <form
             id="growth-review-form"
             onSubmit={handleSubmit}
@@ -349,12 +351,14 @@ export function ContactSection({
             </label>
 
             <div className="flex flex-col gap-gutter-sm">
-              <button
+              <motion.button
                 type="submit"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.98 }}
                 className="w-full sm:w-auto self-start inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-lime-container text-light-on-lime-container px-gutter-xl py-3.5 font-label text-label-lg border border-light-on-lime-container/20 hover:bg-light-primary hover:text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change cursor-pointer"
               >
                 Request my growth review
-              </button>
+              </motion.button>
               <p className="font-body text-body-sm text-light-on-surface-variant">
                 No commitment. We use your details only to reply — see our{' '}
                 <button
@@ -368,7 +372,7 @@ export function ContactSection({
               </p>
             </div>
           </form>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
